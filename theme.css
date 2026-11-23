@@ -25,8 +25,8 @@
   --gold-ll:       #E3CB92;
 
   /* text */
-  --text-primary:  #14241E;
-  --text-secondary:#4A5B54;
+  --text-primary:  #0E1C17;
+  --text-secondary:#3B4C45;
   --text-muted:    #84928B;
 
   --border:        rgba(31,77,63,0.14);
@@ -58,7 +58,7 @@ body {
 /* ── Typography ─────────────────────────────── */
 h1, h2, h3, h4 {
   font-family: var(--ff-display);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.005em;
   line-height: 1.12;
 }
@@ -174,12 +174,12 @@ p { font-family: var(--ff-body); }
 .hero-title {
   font-size: clamp(2.5rem, 4.1vw, 4.4rem);
   line-height: 1.02; letter-spacing: -0.005em;
-  font-weight: 500; color: var(--text-primary);
+  font-weight: 600; color: var(--text-primary);
   margin-bottom: 1.8rem;
 }
-.title-line.italic { font-size: 1em; color: var(--gold); font-weight: 400; }
+.title-line.italic { font-size: 1em; color: var(--gold); font-weight: 500; }
 .hero-desc {
-  font-family: var(--ff-body); font-style: normal; font-weight: 300;
+  font-family: var(--ff-body); font-style: normal; font-weight: 400;
   font-size: 1.08rem; line-height: 1.85; color: var(--text-secondary);
   max-width: 470px; margin-bottom: 2.6rem;
 }
@@ -232,12 +232,12 @@ p { font-family: var(--ff-body); }
   letter-spacing: 0.34em; color: var(--gold);
 }
 .section-title {
-  font-family: var(--ff-display); font-weight: 500;
+  font-family: var(--ff-display); font-weight: 600;
   font-size: clamp(2.4rem, 4.4vw, 3.8rem); letter-spacing: 0;
   color: var(--text-primary); line-height: 1.08;
 }
 .section-sub {
-  font-family: var(--ff-display); font-style: italic; font-size: 1.35rem;
+  font-family: var(--ff-display); font-style: italic; font-weight: 500; font-size: 1.35rem;
   color: var(--text-secondary);
 }
 
@@ -278,7 +278,8 @@ p { font-family: var(--ff-body); }
 .card-img { position: relative; }
 .product-card .card-img img {
   position: absolute; inset: 0;
-  width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: center;
+  width: 100%; height: 100%; margin: 0; padding: 0.9rem; box-sizing: border-box;
+  object-fit: contain; object-position: center; border-radius: 12px;
   transition: transform 0.8s var(--ease-silk);
 }
 .product-card:hover .card-img img { transform: scale(1.06); }
@@ -302,11 +303,11 @@ p { font-family: var(--ff-body); }
   letter-spacing: 0.26em; color: var(--gold); margin-bottom: 0.45rem;
 }
 .card-name {
-  font-family: var(--ff-display); font-size: 1.42rem; font-weight: 600; line-height: 1.18;
+  font-family: var(--ff-display); font-size: 1.45rem; font-weight: 700; line-height: 1.18;
   letter-spacing: 0; color: var(--text-primary);
 }
 .card-desc {
-  font-family: var(--ff-body); font-style: normal; font-weight: 300;
+  font-family: var(--ff-body); font-style: normal; font-weight: 400;
   font-size: 0.88rem; line-height: 1.55; color: var(--text-secondary);
 }
 .card-footer { border-top: 1px solid var(--border); padding-top: 1rem; }
@@ -322,17 +323,17 @@ p { font-family: var(--ff-body); }
 
 /* ── Heritage gallery + note ────────────────── */
 .gallery { background: var(--bg-mid) !important; padding: 6.5rem 5vw !important; }
-.gallery-sub { font-family: var(--ff-display) !important; font-size: 1.3rem; color: var(--text-secondary) !important; }
+.gallery-sub { font-family: var(--ff-display) !important; font-weight: 500; font-size: 1.3rem; color: var(--text-secondary) !important; }
 .gallery-item { border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,38,31,0.08); }
-.heritage-note-title { font-family: var(--ff-display) !important; font-weight: 500 !important; font-size: clamp(1.9rem, 3.4vw, 2.6rem) !important; }
-.heritage-note-inner p { font-weight: 300; font-size: 1.02rem !important; }
+.heritage-note-title { font-family: var(--ff-display) !important; font-weight: 600 !important; font-size: clamp(1.9rem, 3.4vw, 2.6rem) !important; }
+.heritage-note-inner p { font-weight: 400; font-size: 1.02rem !important; }
 .heritage-note-inner .heritage-thanks { font-family: var(--ff-display); font-size: 1.3rem !important; font-weight: 500; font-style: italic; color: var(--gold) !important; }
 .welcome-orn { color: var(--gold) !important; opacity: 1 !important; }
 
 /* ── About ──────────────────────────────────── */
 .about { background: var(--bg-deep); padding: 6.5rem 5vw; }
-.about-quote { font-family: var(--ff-display); font-style: italic; font-size: 1.5rem; color: var(--copper); }
-.about-text p { font-weight: 300; }
+.about-quote { font-family: var(--ff-display); font-style: italic; font-weight: 500; font-size: 1.5rem; color: var(--copper); }
+.about-text p { font-weight: 400; }
 .stat-num { font-family: var(--ff-display); font-size: 2.1rem; font-weight: 600; color: var(--copper); }
 .stat-label { font-family: var(--ff-body); font-style: normal; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .about-img-frame { border-radius: 200px 200px 14px 14px; border-color: rgba(176,141,79,0.5); background: var(--bg-mid); overflow: hidden; }
@@ -344,13 +345,13 @@ p { font-family: var(--ff-body); }
   box-shadow: 0 10px 30px rgba(15,38,31,0.06);
 }
 .testimonial-card.featured { border-color: var(--gold); }
-.testimonial-card p { font-family: var(--ff-display); font-style: italic; font-size: 1.3rem; line-height: 1.55; }
+.testimonial-card p { font-family: var(--ff-display); font-style: italic; font-weight: 500; font-size: 1.3rem; line-height: 1.55; }
 .testi-stars { color: var(--gold); }
 .testi-author { font-family: var(--ff-body); font-size: 0.64rem; letter-spacing: 0.2em; color: var(--text-muted); }
 
 /* ── Contact ────────────────────────────────── */
 .contact { background: var(--bg-deep); padding: 6.5rem 5vw; }
-.contact-info p { font-family: var(--ff-display); font-size: 1.3rem; }
+.contact-info p { font-family: var(--ff-display); font-weight: 500; font-size: 1.3rem; }
 .contact-icon { color: var(--gold); }
 .form-group input, .form-group textarea, .form-group select {
   background: #fff; border-radius: 4px; font-family: var(--ff-body);
@@ -378,7 +379,7 @@ p { font-family: var(--ff-body); }
 .modal-name { font-size: 2.1rem; line-height: 1.1; }
 .modal-category, .co-summary-title, .co-form-title { font-family: var(--ff-body); letter-spacing: 0.24em; color: var(--gold); font-size: 0.66rem; }
 .modal-price { font-family: var(--ff-display); font-size: 2rem; font-weight: 600; color: var(--copper); }
-.modal-desc { font-weight: 300; }
+.modal-desc { font-weight: 400; }
 .modal-img { background: linear-gradient(160deg, #F4EEDD, #EADFC6); }
 .pg-main img { object-fit: contain; }
 .pg-nav { background: rgba(15,38,31,0.82); }
@@ -388,7 +389,7 @@ p { font-family: var(--ff-body); }
 /* ── Welcome popup ──────────────────────────── */
 .welcome-overlay { background: rgba(15,38,31,0.68); backdrop-filter: blur(4px); }
 .welcome-card { background: var(--bg-card); border-radius: 18px; border: 1px solid var(--gold); box-shadow: 0 30px 80px rgba(0,0,0,0.35); }
-.welcome-title { font-family: var(--ff-display); font-weight: 500; }
+.welcome-title { font-family: var(--ff-display); font-weight: 700; }
 .welcome-kicker, .welcome-story { font-family: var(--ff-body); letter-spacing: 0.3em; color: var(--gold); }
 .welcome-metals span { font-family: var(--ff-display); font-style: italic; }
 
@@ -411,3 +412,7 @@ p { font-family: var(--ff-body); }
 
 /* lining numerals so prices read cleanly in Cormorant */
 * { font-variant-numeric: lining-nums; }
+
+/* slightly stronger body copy */
+body { font-weight: 400; }
+.card-desc, .hero-desc, .about-text p, .modal-desc, .heritage-note-inner p { font-weight: 400 !important; color: var(--text-secondary); }
