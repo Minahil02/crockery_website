@@ -198,7 +198,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Italianno&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     /* ── Welcome popup ── */
@@ -307,6 +309,9 @@
   <!-- NOISE TEXTURE OVERLAY -->
   <div class="noise-overlay"></div>
 
+  <!-- NEW YEAR ANNOUNCEMENT BAR -->
+  <div class="ny-bar"><span class="spark">&#10022;</span><span><b>New Year Sale</b> &mdash; 10% off the collection</span><span class="spark hide-m">&#10022;</span><span class="hide-m">Flat Rs. 500 delivery across Pakistan</span><span class="spark">&#10022;</span></div>
+
   <!-- NAV OVERLAY (dark backdrop) -->
   <div class="nav-overlay" id="navOverlay" onclick="closeMenu()"></div>
 
@@ -344,21 +349,21 @@
       <div class="shape shape-3"></div>
     </div>
     <div class="hero-content">
-      <div class="hero-eyebrow">Sourced from Gujranwala & Wazirabad</div>
+      <div class="hero-eyebrow">New Year Collection &middot; Lahore</div>
       <h1 class="hero-title">
-        <span class="title-line">Handcrafted Copper</span>
-        <span class="title-line italic">Crockery, Lahore</span>
+        <span class="title-line">Heirloom Copper &amp; Brass</span>
+        <span class="title-line italic">for the New Year</span>
       </h1>
-      <p class="hero-desc">Hand-hammered pure copper water bottles & glasses, made by hand in our Lahore workshop. Solid copper, built to last for years, not just for one season.</p>
+      <p class="hero-desc">Hand-hammered copper and heritage brass, made in our Lahore workshop &mdash; crafted to be treasured for years, not just for one season.</p>
       <div class="hero-cta-group">
         <a href="#collection" class="btn btn-primary">Explore Collection</a>
         <a href="#about" class="btn btn-ghost">Our Story</a>
       </div>
     </div>
-    <div class="hero-scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
+    <div class="hero-art" aria-hidden="true">
+      <figure class="arch a1"><img src="images/copper-cezve.jpg.jpeg" alt="" onerror="imgFallback(this,'')"></figure>
+      <figure class="arch a2"><img src="images/royal-brass-tea-set.jpg.jpeg" alt="" onerror="imgFallback(this,'')"></figure>
+      <figure class="arch a3"><img src="images/brass-traditional-serving-bowl.jpg.jpeg" alt="" onerror="imgFallback(this,'')"></figure>
     <div class="hero-stamp">
       <svg viewBox="0 0 160 160" class="stamp-svg">
         <defs>
@@ -374,6 +379,12 @@
         <text x="80" y="94" text-anchor="middle" class="stamp-center-bot">پانڈے</text>
       </svg>
     </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
   </section>
 
   <!-- MARQUEE BAND -->
