@@ -93,7 +93,7 @@ const CONFIG = {
   // ── SITE-WIDE SALE ────────────────────────────
   // Turn the sale off any time with  enabled: false
   sale: {
-    enabled: true,
+    enabled: false,
     percent: 10,
     excludeCategories: ['mugs'],            // no sale on these categories (Glasses)
     excludeNameRegex: /\b(mugs?|glass(es)?)\b/i,  // ...or any product with these words in its name
@@ -354,7 +354,7 @@ function maxQtyFor(p) {
 
 const DB = {
   _key: 'desipanday_db',
-  _seedVersion: 30,  // bumped — added antique brass collection + cezve
+  _seedVersion: 31,  // bumped — added antique brass collection + cezve
   init() {
     const existing = localStorage.getItem(this._key);
     let needSeed = !existing;
