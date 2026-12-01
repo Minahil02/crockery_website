@@ -151,7 +151,7 @@ const PRODUCT_SEED = [
     name: 'Copper Kashmiri Glass — Handmade Engraved',
     shortDesc: 'Hand-engraved Kashmiri-style pure copper glass',
     fullDesc: 'A pure copper glass hand-engraved in the intricate floral style of Kashmiri metalwork. Each piece is individually etched by hand, so no two glasses are ever quite identical. Lightweight yet sturdy, it brings a touch of heritage craftsmanship to everyday water or lassi.',
-    price: 2500, material: 'Pure Copper', origin: 'Lahore Workshop, Kashmiri-Inspired Design',
+    price: 2999, material: 'Pure Copper', origin: 'Lahore Workshop, Kashmiri-Inspired Design',
     technique: 'Hand Engraving', era: 'Kashmiri-Inspired', dimensions: '400ml capacity', weight: 0.14
   },
   {
@@ -175,16 +175,6 @@ const PRODUCT_SEED = [
     technique: 'Hand Hammering', era: 'Traditional', dimensions: 'Single pot with wooden handle', weight: 0.4
   },
   {
-    id: 32, category: 'antique', badge: 'Antique',
-    image: 'images/3mugs.jpg.jpeg',
-    name: 'Set of Three Royal Hand-Engraved Brass Mugs',
-    images: ['images/3mugs (1)', 'images/3mugs (2)'],
-    shortDesc: 'Three footed brass mugs with floral hand engraving',
-    fullDesc: 'A set of three royal brass mugs, each hand-engraved with a floral design and finished with a graceful handle and footed base. Rs. 7,000 per piece, Rs. 21,000 for the set of three.',
-    price: 21000, material: 'Brass', origin: 'Lahore Workshop',
-    technique: 'Hand Engraving', era: 'Antique Heritage', dimensions: 'Set of 3 mugs', weight: 1.5
-  },
-  {
     id: 33, category: 'antique', badge: 'Heavy Duty',
     image: 'images/brass-traditional-serving-bowl.jpg.jpeg',
     name: 'Brass Traditional Serving Bowl — Heavy Duty',
@@ -195,26 +185,6 @@ const PRODUCT_SEED = [
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Per piece', weight: 1.0
   },
   {
-    id: 34, category: 'bowls', badge: 'Antique',
-    image: 'images/Two-brass-bowl-with-spoons.jpg.jpeg',
-    name: 'Two-Person Brass Bowl Set with Spoons',
-    images: ['images/Two-brass-bowl-with-spoons1', 'images/Two-brass-bowl-with-spoons2', 'images/Two-brass-bowl-with-spoons3'],
-    shortDesc: 'Two brass bowls with two engraved spoons',
-    fullDesc: 'A two-person brass serving set: two polished bowls with two matching hand-engraved spoons. Ideal for soups, desserts and gifting.',
-    price: 14000, material: 'Brass', origin: 'Lahore Workshop',
-    technique: 'Hand Finishing', era: 'Traditional', dimensions: '2 bowls + 2 spoons', weight: 1.2
-  },
-  {
-    id: 35, category: 'antique', badge: 'Royal Set',
-    image: 'images/royal-brass-tea-set.jpg.jpeg',
-    name: 'Royal Brass Tea Set — Two Dallah, Six Cups & Tray',
-    images: ['images/royal-brass-tea-set1', 'images/royal-brass-tea-set2', 'images/royal-brass-tea-set3', 'images/royal-brass-tea-set4'],
-    shortDesc: 'Two dallahs, six cups with plates and a round tray',
-    fullDesc: 'A grand royal brass tea set: two engraved dallah coffee pots, six cups with six cup plates and one round tray. A statement set for hosting.',
-    price: 75000, material: 'Brass', origin: 'Lahore Workshop',
-    technique: 'Hand Engraving', era: 'Antique Heritage', dimensions: '2 dallah, 6 cups, 6 plates, 1 round tray', weight: 6.0
-  },
-  {
     id: 36, category: 'antique', badge: 'Royal Set',
     image: 'images/antique-tea-set-4cup.jpg.jpeg',
     name: 'Royal Brass Tea Set for Four Persons',
@@ -223,16 +193,6 @@ const PRODUCT_SEED = [
     fullDesc: 'A royal brass tea set for four persons: two dallahs, four cups and one engraved tray.',
     price: 45000, material: 'Brass', origin: 'Lahore Workshop',
     technique: 'Hand Engraving', era: 'Antique Heritage', dimensions: '2 dallah, 4 cups, 1 tray', weight: 4.0
-  },
-  {
-    id: 37, category: 'bowls', badge: 'Antique',
-    image: 'images/Two_brass_bowl.jpeg',
-    name: 'Set of Two Brass Bowls',
-    images: ['images/Two-brass-bowl1', 'images/Two-brass-bowl2', 'images/Two-brass-bowl3'],
-    shortDesc: 'Pair of polished brass bowls',
-    fullDesc: 'A set of two polished traditional brass bowls.',
-    price: 10000, material: 'Brass', origin: 'Lahore Workshop',
-    technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Set of 2', weight: 1.4
   },
   {
     id: 38, category: 'bowls', badge: 'Antique',
@@ -255,26 +215,6 @@ const PRODUCT_SEED = [
     technique: 'Hand Hammering', era: 'Traditional', dimensions: '2kg meat capacity', weight: 2.0
   },
   {
-    id: 40, category: 'cookware', badge: 'Heavy Duty',
-    image: 'images/3kg-daig.jpeg',
-    name: 'Copper Degh — Heavy Weight, 3kg',
-    images: ['images/3kg-daig (1)', 'images/3kg-daig (2)'],
-    shortDesc: 'Heavy-weight pure copper degh, 3kg rice capacity',
-    fullDesc: 'A heavy-weight traditional copper degh built for cooking biryani, pulao and rice dishes for gatherings. Thick, evenly heating copper holds up to 3kg of rice. Price Rs. 45,000.',
-    price: 45000, material: 'Pure Copper', origin: 'Lahore Workshop',
-    technique: 'Hand Forming', era: 'Traditional', dimensions: '3kg rice capacity', weight: 4.0
-  },
-  {
-    id: 41, category: 'antique', badge: 'Brass',
-    image: 'images/brass.jpeg',
-    name: 'Brass Ashtray — Design 1',
-    images: [],
-    shortDesc: 'Handcrafted solid brass ashtray',
-    fullDesc: 'A handcrafted solid brass ashtray with a polished finish. Heavy, stable and built to last.',
-    price: 2000, material: 'Brass', origin: 'Lahore Workshop',
-    technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single piece', weight: 0.5
-  },
-  {
     id: 42, category: 'antique', badge: 'Brass',
     image: 'images/brass2.jpeg',
     name: 'Brass Ashtray — Design 2',
@@ -294,16 +234,6 @@ const PRODUCT_SEED = [
     price: 2000, material: 'Brass', origin: 'Lahore Workshop',
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single piece', weight: 0.5
   },
-  {
-    id: 44, category: 'antique', badge: 'Antique',
-    image: 'images/mug (1).jpeg',
-    name: 'Royal Hand-Engraved Brass Mug',
-    images: ['images/mug (2)', 'images/mug (3)'],
-    shortDesc: 'Single royal brass mug with floral hand engraving',
-    fullDesc: 'A royal brass mug hand-engraved with a floral design and finished with a graceful handle and footed base. Sold as a single piece.',
-    price: 7500, material: 'Brass', origin: 'Lahore Workshop',
-    technique: 'Hand Engraving', era: 'Antique Heritage', dimensions: 'Single mug', weight: 0.5
-  }
 ];
 
 // ═══════════════════════════════════════════════
@@ -354,7 +284,7 @@ function maxQtyFor(p) {
 
 const DB = {
   _key: 'desipanday_db',
-  _seedVersion: 31,  // bumped — added antique brass collection + cezve
+  _seedVersion: 32,  // bumped — added antique brass collection + cezve
   init() {
     const existing = localStorage.getItem(this._key);
     let needSeed = !existing;
