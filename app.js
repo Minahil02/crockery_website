@@ -234,6 +234,46 @@ const PRODUCT_SEED = [
     price: 2000, material: 'Brass', origin: 'Lahore Workshop',
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single piece', weight: 0.5
   },
+  {
+    id: 44, category: 'cookware', badge: 'Pure Copper',
+    image: 'images/pure_copper_plates (1).jpeg',
+    name: 'Pure Copper Plate',
+    images: ['images/pure_copper_plates (1)', 'images/pure_copper_plates (2)', 'images/pure_copper_plates (3)'],
+    shortDesc: 'Hand-finished pure copper serving plate, sold per plate',
+    fullDesc: 'A pure copper plate with a warm, lustrous finish, made by hand in our Lahore workshop. Ideal for serving and for the table. Price is for one plate.',
+    price: 5199, material: 'Pure Copper', origin: 'Lahore Workshop',
+    technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single plate', weight: 0.6
+  },
+  {
+    id: 45, category: 'antique', badge: 'Antique',
+    image: 'images/pure_brass_dryfruit_tray (1).jpeg',
+    name: 'Pure Brass Dry Fruit Tray',
+    images: ['images/pure_brass_dryfruit_tray (1)', 'images/pure_brass_dryfruit_tray (2)', 'images/pure_brass_dryfruit_tray (3)', 'images/pure_brass_dryfruit_tray (4)'],
+    shortDesc: 'Four-compartment antique brass dry fruit tray with engraved border',
+    fullDesc: 'An antique pure brass dry fruit tray with four petal-shaped compartments and an intricately worked border. A rare, one-of-a-kind piece for serving dry fruits, sweets and sides.',
+    price: 8199, material: 'Pure Brass', origin: 'Antique Heritage',
+    technique: 'Hand Engraving', era: 'Antique Heritage', dimensions: 'Single piece', weight: 1.0
+  },
+  {
+    id: 46, category: 'cookware', badge: 'Pure Copper',
+    image: 'images/copper_daig (1).jpeg',
+    name: 'Pure Copper Deghchi — Small',
+    images: ['images/copper_daig (1)', 'images/copper_daig (2)', 'images/copper_daig (3)', 'images/copper_daig (4)', 'images/copper_daig (5)'],
+    shortDesc: 'Small hand-hammered pure copper deghchi with lid',
+    fullDesc: 'A small pure copper deghchi with a hand-hammered body and a fitted lid, made in our Lahore workshop. Perfect for cooking and serving rice, curries and everyday meals.',
+    price: 12199, material: 'Pure Copper', origin: 'Lahore Workshop',
+    technique: 'Hand Hammering', era: 'Traditional', dimensions: 'Small, with lid', weight: 2.0
+  },
+  {
+    id: 47, category: 'antique', badge: 'Antique',
+    image: 'images/pure_brass_dallah (1).jpeg',
+    name: 'Pure Brass Dallah Jug — Ottoman Empire',
+    images: ['images/pure_brass_dallah (1)', 'images/pure_brass_dallah (2)', 'images/pure_brass_dallah (3)'],
+    shortDesc: 'Antique engraved pure brass dallah from the Ottoman Empire',
+    fullDesc: 'An antique pure brass dallah (coffee jug) from the Ottoman Empire, with hand-engraved detailing and a graceful curved spout. A rare, one-of-a-kind heritage piece.',
+    price: 12199, material: 'Pure Brass', origin: 'Ottoman Empire',
+    technique: 'Hand Engraving', era: 'Ottoman Empire', dimensions: 'Single piece', weight: 1.0
+  },
 ];
 
 // ═══════════════════════════════════════════════
@@ -284,7 +324,7 @@ function maxQtyFor(p) {
 
 const DB = {
   _key: 'desipanday_db',
-  _seedVersion: 32,  // bumped — added antique brass collection + cezve
+  _seedVersion: 35,  // bumped — added antique brass collection + cezve
   init() {
     const existing = localStorage.getItem(this._key);
     let needSeed = !existing;

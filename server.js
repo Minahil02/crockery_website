@@ -114,6 +114,30 @@ async function setupDatabase() {
   for (const n of ["Set of Three Royal Hand-Engraved Brass Mugs", "Two-Person Brass Bowl Set with Spoons", "Royal Brass Tea Set — Two Dallah, Six Cups & Tray", "Set of Two Brass Bowls", "Copper Degh — Heavy Weight, 3kg", "Brass Ashtray — Design 1", "Royal Hand-Engraved Brass Mug"]) run('DELETE FROM products WHERE name=?', [n]);
   run('UPDATE products SET price=? WHERE name=?', [2999, 'Copper Kashmiri Glass — Handmade Engraved']);
 
+  // Pure Copper Plate
+  if (!query('SELECT id FROM products WHERE name = ?', ['Pure Copper Plate']).length) {
+    run(`INSERT INTO products (category,badge,image,name,short_desc,full_desc,price,material,origin,technique,era,dimensions,weight) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      ['cookware','Pure Copper','images/pure_copper_plates (1).jpeg','Pure Copper Plate','Hand-finished pure copper serving plate, sold per plate','A pure copper plate with a warm, lustrous finish, made by hand in our Lahore workshop. Ideal for serving and for the table. Price is for one plate.',5199,'Pure Copper','Lahore Workshop','Hand Finishing','Traditional','Single plate',0.6]);
+  }
+  run('UPDATE products SET price=? WHERE name=?', [5199, 'Pure Copper Plate']);
+
+  // Pure Brass Dry Fruit Tray
+  if (!query('SELECT id FROM products WHERE name = ?', ['Pure Brass Dry Fruit Tray']).length) {
+    run(`INSERT INTO products (category,badge,image,name,short_desc,full_desc,price,material,origin,technique,era,dimensions,weight) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      ['antique','Antique','images/pure_brass_dryfruit_tray (1).jpeg','Pure Brass Dry Fruit Tray','Four-compartment antique brass dry fruit tray with engraved border','An antique pure brass dry fruit tray with four petal-shaped compartments and an intricately worked border. A rare, one-of-a-kind piece for serving dry fruits, sweets and sides.',8199,'Pure Brass','Antique Heritage','Hand Engraving','Antique Heritage','Single piece',1.0]);
+  }
+  run('UPDATE products SET price=? WHERE name=?', [8199, 'Pure Brass Dry Fruit Tray']);
+
+  // Deghchi + Ottoman dallah
+  if (!query('SELECT id FROM products WHERE name = ?', ['Pure Copper Deghchi — Small']).length) {
+    run(`INSERT INTO products (category,badge,image,name,short_desc,full_desc,price,material,origin,technique,era,dimensions,weight) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`, ['cookware','Pure Copper','images/copper_daig (1).jpeg','Pure Copper Deghchi — Small','Small hand-hammered pure copper deghchi with lid','A small pure copper deghchi with a hand-hammered body and a fitted lid, made in our Lahore workshop. Perfect for cooking and serving rice, curries and everyday meals.',12199,'Pure Copper','Lahore Workshop','Hand Hammering','Traditional','Small, with lid',2.0]);
+  }
+  run('UPDATE products SET price=? WHERE name=?', [12199, 'Pure Copper Deghchi — Small']);
+  if (!query('SELECT id FROM products WHERE name = ?', ['Pure Brass Dallah Jug — Ottoman Empire']).length) {
+    run(`INSERT INTO products (category,badge,image,name,short_desc,full_desc,price,material,origin,technique,era,dimensions,weight) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`, ['antique','Antique','images/pure_brass_dallah (1).jpeg','Pure Brass Dallah Jug — Ottoman Empire','Antique engraved pure brass dallah from the Ottoman Empire','An antique pure brass dallah (coffee jug) from the Ottoman Empire, with hand-engraved detailing and a graceful curved spout. A rare, one-of-a-kind heritage piece.',12199,'Pure Brass','Ottoman Empire','Hand Engraving','Ottoman Empire','Single piece',1.0]);
+  }
+  run('UPDATE products SET price=? WHERE name=?', [12199, 'Pure Brass Dallah Jug — Ottoman Empire']);
+
   // Keep bottle prices in sync even for an already-seeded zilal.db
   run('UPDATE products SET price=? WHERE name=?', [7000, 'Pure Copper Water Bottle — 600ml']);
   run('UPDATE products SET price=? WHERE name=?', [8000, 'Pure Copper Water Bottle — 1 Litre']);
