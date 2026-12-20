@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.desipanday.twa",
+    "sha256_cert_fingerprints": ["07:72:8A:15:3C:AC:46:0B:F9:4D:2C:6B:14:77:DA:06:AF:8F:B7:C2:DF:47:B2:9C:D0:B6:2F:74:90:CF:0C:79"]
+  }
+}]
