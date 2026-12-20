@@ -15,8 +15,12 @@
 
   <!-- ═══ FAVICON & THEME ═══ -->
   <link rel="icon" type="image/png" href="images/utensils.png" />
-  <link rel="apple-touch-icon" href="images/utensils.png" />
-  <meta name="theme-color" content="#a0481a" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
+  <meta name="theme-color" content="#1F4D3F" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Desi Panday" />
 
   <!-- ═══ LCP PRELOAD (largest image above fold) ═══ -->
   <link rel="preload" as="image" href="images/19.jpg" />
@@ -303,6 +307,11 @@
 .heritage-note-inner p{font-family:inherit;color:var(--text-secondary);line-height:1.9;font-size:1.05rem;margin:0 0 1.2rem}
 .heritage-note-inner .heritage-thanks{font-style:italic;color:var(--copper);margin-top:1.8rem}
   </style>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
 </head>
 <body>
 
