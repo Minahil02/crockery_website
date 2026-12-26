@@ -786,8 +786,14 @@ async function confirmOrder() {
       btn.style.display = 'none';
       return;
     }
-    if (r.status === 400) { showToast('✦ ' + (data.error || 'Please check your details')); btn.disabled = false; btn.innerHTML = btnHTML; return; }
-  } catch (e) { console.warn('Server order failed, using fallback', e); }
+    // Server answered but could not save the order: tell the customer, do NOT hide it
+    showToast('✦ ' + (data.error || 'Sorry, we could not place your order. Please try again.'));
+    alert('ORDER ERROR (' + r.status + '): ' + (data.error || 'unknown') + '\nPlease send a screenshot of this to the shop.');
+    btn.disabled = false; btn.innerHTML = btnHTML; return;
+  } catch (e) {
+    console.warn('Server order failed, using fallback', e);
+    alert('Could not reach the order system (' + (e && e.message || e) + '). Your order will be sent by WhatsApp instead.');
+  }
 
   // ── Fallback (server unreachable): old local flow + WhatsApp ──
   // Save order locally
