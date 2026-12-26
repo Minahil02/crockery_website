@@ -35,6 +35,8 @@ async function load(){
   &nbsp; Status: <select onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></p></div>`).join('');
 }
 async function setSt(id,status){
-  await fetch('/api/orders',{method:'POST',headers:{'x-admin-password':sessionStorage.getItem('pw'),'Content-Type':'application/json'},body:JSON.stringify({id,status})});
+  const r=await fetch('/api/orders',{method:'POST',headers:{'x-admin-password':sessionStorage.getItem('pw'),'Content-Type':'application/json'},body:JSON.stringify({id,status})});
+  const d=await r.json();
+  alert(d.emailed?'Status saved. The customer was emailed.':(d.ok?'Status saved. (No email sent for this status or email not set up.)':'Could not save.'));
 }
 </script></body></html>
