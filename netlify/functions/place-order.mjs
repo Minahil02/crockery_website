@@ -25,7 +25,7 @@ function emailHtml(o, forOwner) {
   <div style="background:#1F4D3F;color:#F8F4EA;padding:22px;text-align:center"><h2 style="margin:0;font-weight:600">${SHOP}</h2>
   <div style="color:#E3CB92;font-size:13px;letter-spacing:2px">COPPER &amp; BRASS · LAHORE</div></div>
   <div style="padding:22px;background:#FFFDF8;border:1px solid #E6DFCB">
-  <h3 style="margin-top:0">${forOwner ? 'New order received' : 'Thank you, ' + o.customer.name + '! Your order is confirmed.'}</h3>
+  <h3 style="margin-top:0">${forOwner ? 'New order received' : 'Thank you, ' + o.customer.name + '! We have received your order.'}</h3>
   <p><b>Order ID:</b> ${o.id}</p>
   <table style="width:100%;border-collapse:collapse;border-top:1px solid #E6DFCB;border-bottom:1px solid #E6DFCB">${rows}
   <tr><td style="padding:6px 0">Delivery (${o.customer.zone})</td><td style="text-align:right">${rs(o.deliveryFee)}</td></tr>
@@ -33,7 +33,7 @@ function emailHtml(o, forOwner) {
   <p><b>Delivery to:</b><br>${o.customer.name}<br>${o.customer.address}<br>${o.customer.phone}</p>
   ${o.customer.note ? `<p><b>Note:</b> ${o.customer.note}</p>` : ''}
   ${forOwner ? `<p><b>Customer email:</b> ${o.customer.email}</p>` :
-   `<p style="background:#F8F4EA;padding:12px;border-left:3px solid #B08D4F"><b>Advance payment:</b> to confirm your order we will contact you on ${o.customer.phone} with payment details. Delivery across Pakistan is a flat Rs. 500.</p>
+   `<p style="background:#F8F4EA;padding:12px;border-left:3px solid #B08D4F"><b>Your order is not confirmed yet.</b> It will be confirmed once we receive an advance payment. We will contact you on ${o.customer.phone} with the payment details${process.env.PAYMENT_DETAILS ? ':<br><br>' + process.env.PAYMENT_DETAILS.replace(/\n/g, '<br>') : '.'}<br><br>Delivery across Pakistan is a flat Rs. 500. You will get another email as soon as your payment is received and the order is confirmed.</p>
     <p>Questions? Reply to this email or WhatsApp us at +92 326 7727448.</p>`}
   </div></div>`;
 }
@@ -83,7 +83,7 @@ export default async (req) => {
       const t = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
       const owner = process.env.OWNER_EMAIL || user;
       await t.sendMail({ from: `"${SHOP}" <${user}>`, to: customer.email, replyTo: owner,
-        subject: `Order ${order.id} confirmed — ${SHOP}`, html: emailHtml(order, false) });
+        subject: `Order ${order.id} received — advance payment needed — ${SHOP}`, html: emailHtml(order, false) });
       emailSent = true;
       await t.sendMail({ from: `"${SHOP} Orders" <${user}>`, to: owner, replyTo: customer.email,
         subject: `🏺 NEW ORDER ${order.id} — ${rs(order.total)}`, html: emailHtml(order, true) });
