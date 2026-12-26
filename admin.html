@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Desi Panday — Orders</title>
+<style>
+:root{--g:#1F4D3F;--gold:#B08D4F;--bg:#F8F4EA}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:#14241E;margin:0;padding:1rem}
+h1{font-family:Georgia,serif;color:var(--g);margin:.2rem 0 1rem}
+.box{max-width:900px;margin:auto}
+input,select,button{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid #cfc7b0}
+button{background:var(--g);color:#fff;border:0;cursor:pointer}
+.o{background:#fff;border:1px solid #e6dfcb;border-radius:12px;padding:1rem;margin:.8rem 0}
+.o h3{margin:0 0 .3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.m{color:#55655e;font-size:.9rem}.t{font-weight:700;color:var(--g)}
+ul{margin:.4rem 0;padding-left:1.2rem}.bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+</style></head><body><div class="box">
+<h1>Desi Panday — Orders</h1>
+<div id="login" class="bar"><input id="pw" type="password" placeholder="Admin password"><button onclick="load()">Open</button></div>
+<div id="list"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const rs=n=>'Rs. '+Number(n).toLocaleString();
+const ST=['New','Payment received','Shipped','Delivered','Cancelled'];
+async function load(){
+  const r=await fetch('/api/orders',{headers:{'x-admin-password':$('pw').value}});
+  const d=await r.json();
+  if(!d.ok){$('list').innerHTML='<p>Wrong password.</p>';return}
+  sessionStorage.setItem('pw',$('pw').value);
+  $('login').style.display='none';
+  $('list').innerHTML='<div class="bar"><b>'+d.orders.length+' orders</b><button onclick="load()">Refresh</button></div>'+
+  d.orders.map(o=>`<div class="o"><h3><span>${o.id}</span><span class="t">${rs(o.total)}</span></h3>
+  <div class="m">${new Date(o.date).toLocaleString()}</div>
+  <ul>${o.items.map(i=>`<li>${i.name} × ${i.qty} — ${rs(i.price*i.qty)}</li>`).join('')}<li>Delivery — ${rs(o.deliveryFee)}</li></ul>
+  <div><b>${o.customer.name}</b> · <a href="tel:${o.customer.phone}">${o.customer.phone}</a> · ${o.customer.email}<br>${o.customer.address}${o.customer.note?'<br><i>'+o.customer.note+'</i>':''}</div>
+  <p><a href="https://wa.me/${o.customer.phone.replace(/\D/g,'').replace(/^0/,'92')}" target="_blank">WhatsApp customer</a>
+  &nbsp; Status: <select onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></p></div>`).join('');
+}
+async function setSt(id,status){
+  await fetch('/api/orders',{method:'POST',headers:{'x-admin-password':sessionStorage.getItem('pw'),'Content-Type':'application/json'},body:JSON.stringify({id,status})});
+}
+</script></body></html>
