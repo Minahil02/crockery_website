@@ -767,6 +767,7 @@ async function confirmOrder() {
       const orderedItems = [...cart];
       cart = []; saveCart(); updateCartUI();
       localStorage.setItem('lastOrderRef', data.orderId);
+      try { localStorage.setItem('lastOrder', JSON.stringify({ id: data.orderId, items: orderedItems.map(i => ({ name: i.name, price: i.price, qty: i.qty })), total: data.total, customer: { name, phone } })); } catch (e) {}
       const waUrl = () => openWhatsAppOrder(data.orderId, name, phone, address, note, orderedItems, data.total, data.deliveryFee, zone.label);
       window.__waOrder = waUrl;
       document.getElementById('coSuccess').style.display = 'block';
@@ -775,7 +776,7 @@ async function confirmOrder() {
           <div class="co-success-icon">✦</div>
           <strong>Order ${data.orderId} received!</strong>
           <p>Thank you, ${name}. We have received your order.</p>
-          <p style="font-size:0.9rem">${data.emailSent ? `A confirmation email has been sent to <b>${email}</b>.` : `We will contact you on ${phone} to confirm.`}</p>
+          <p style="font-size:0.9rem">${data.emailSent ? `We have emailed your order details to <b>${email}</b>. <b>Please check your Spam or Promotions folder</b> if you don't see it in your inbox.` : `We will contact you on ${phone} to confirm.`}</p>
           <div style="font-size:0.85rem;opacity:0.9;text-align:left;background:rgba(176,141,79,.12);padding:.7rem .9rem;border-radius:8px;margin-top:.6rem">
             <b>Your order is not confirmed yet.</b> It is confirmed once we receive an advance payment${data.advance ? ' of <b>Rs. ' + Number(data.advance).toLocaleString() + '</b>' : ''}.
             ${data.paymentDetails ? '<br><br>' + String(data.paymentDetails).replace(/\n/g, '<br>') : '<br>We will contact you on ' + phone + ' with the payment details.'}
