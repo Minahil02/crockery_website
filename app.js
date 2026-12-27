@@ -233,8 +233,7 @@ const PRODUCT_SEED = [
     fullDesc: 'A handcrafted solid brass ashtray with a polished finish. Heavy, stable and built to last.',
     price: 2000, material: 'Brass', origin: 'Lahore Workshop',
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single piece', weight: 0.5
-  },
-  {
+  },  {
     id: 44, category: 'cookware', badge: 'Pure Copper',
     image: 'images/pure_copper_plates (1).jpeg',
     name: 'Pure Copper Plate',
@@ -243,8 +242,7 @@ const PRODUCT_SEED = [
     fullDesc: 'A pure copper plate with a warm, lustrous finish, made by hand in our Lahore workshop. Ideal for serving and for the table. Price is for one plate.',
     price: 5199, material: 'Pure Copper', origin: 'Lahore Workshop',
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single plate', weight: 0.6
-  },
-  {
+  },  {
     id: 45, category: 'antique', badge: 'Antique',
     image: 'images/pure_brass_dryfruit_tray (1).jpeg',
     name: 'Pure Brass Dry Fruit Tray',
@@ -253,8 +251,7 @@ const PRODUCT_SEED = [
     fullDesc: 'An antique pure brass dry fruit tray with four petal-shaped compartments and an intricately worked border. A rare, one-of-a-kind piece for serving dry fruits, sweets and sides.',
     price: 8199, material: 'Pure Brass', origin: 'Antique Heritage',
     technique: 'Hand Engraving', era: 'Antique Heritage', dimensions: 'Single piece', weight: 1.0
-  },
-  {
+  },  {
     id: 46, category: 'cookware', badge: 'Pure Copper',
     image: 'images/copper_daig (1).jpeg',
     name: 'Pure Copper Deghchi — Small',
@@ -779,7 +776,10 @@ async function confirmOrder() {
           <strong>Order ${data.orderId} received!</strong>
           <p>Thank you, ${name}. We have received your order.</p>
           <p style="font-size:0.9rem">${data.emailSent ? `A confirmation email has been sent to <b>${email}</b>.` : `We will contact you on ${phone} to confirm.`}</p>
-          <p style="font-size:0.85rem;opacity:0.8">An advance payment is needed to confirm your order. We will contact you with the details.</p>
+          <div style="font-size:0.85rem;opacity:0.9;text-align:left;background:rgba(176,141,79,.12);padding:.7rem .9rem;border-radius:8px;margin-top:.6rem">
+            <b>Your order is not confirmed yet.</b> It is confirmed once we receive an advance payment${data.advance ? ' of <b>Rs. ' + Number(data.advance).toLocaleString() + '</b>' : ''}.
+            ${data.paymentDetails ? '<br><br>' + String(data.paymentDetails).replace(/\n/g, '<br>') : '<br>We will contact you on ' + phone + ' with the payment details.'}
+          </div>
           <button class="btn btn-primary" onclick="window.__waOrder()" style="margin-top:0.8rem;width:100%">Also send on WhatsApp</button>
           <button class="btn btn-ghost" onclick="window.location.href='Thankyou.html?ref=${encodeURIComponent(data.orderId)}'" style="margin-top:0.6rem;width:100%">View Order Confirmation</button>
         </div>`;
