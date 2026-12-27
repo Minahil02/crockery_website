@@ -9,6 +9,22 @@ const rs = n => 'Rs. ' + Number(n).toLocaleString('en-PK');
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
 
+const advanceFor = total => {
+  const pct = Number(process.env.ADVANCE_PERCENT);
+  return pct > 0 && pct < 100 ? Math.ceil(total * pct / 100 / 100) * 100 : 0;
+};
+
+function textFor(o) {
+  const adv = advanceFor(o.total);
+  return `Hello ${o.customer.name},\n\nThank you for your order at ${SHOP}. We have received it.\n\nOrder ID: ${o.id}\n` +
+    o.items.map(i => `- ${i.name} x ${i.qty}: ${rs(i.price * i.qty)}`).join('\n') +
+    `\nDelivery: ${rs(o.deliveryFee)}\nTotal: ${rs(o.total)}\n\n` +
+    `Your order is not confirmed yet. It will be confirmed once we receive an advance payment${adv ? ' of ' + rs(adv) : ''}. ` +
+    `We will contact you on ${o.customer.phone} with the payment details.` +
+    (process.env.PAYMENT_DETAILS ? `\n\n${process.env.PAYMENT_DETAILS.replace(/\\n/g, '\n')}` : '') +
+    `\n\nYou will get another email once your payment is received.\n\n${SHOP} — +92 326 7727448`;
+}
+
 function newOrderId() {
   const d = new Date();
   const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
@@ -33,7 +49,7 @@ function emailHtml(o, forOwner) {
   <p><b>Delivery to:</b><br>${o.customer.name}<br>${o.customer.address}<br>${o.customer.phone}</p>
   ${o.customer.note ? `<p><b>Note:</b> ${o.customer.note}</p>` : ''}
   ${forOwner ? `<p><b>Customer email:</b> ${o.customer.email}</p>` :
-   `<p style="background:#F8F4EA;padding:12px;border-left:3px solid #B08D4F"><b>Your order is not confirmed yet.</b> It will be confirmed once we receive an advance payment. We will contact you on ${o.customer.phone} with the payment details${process.env.PAYMENT_DETAILS ? ':<br><br>' + process.env.PAYMENT_DETAILS.replace(/\n/g, '<br>') : '.'}<br><br>Delivery across Pakistan is a flat Rs. 500. You will get another email as soon as your payment is received and the order is confirmed.</p>
+   `<p style="background:#F8F4EA;padding:12px;border-left:3px solid #B08D4F"><b>Your order is not confirmed yet.</b> It will be confirmed once we receive an advance payment${advanceFor(o.total) ? ' of <b>' + rs(advanceFor(o.total)) + '</b>' : ''}. We will contact you on ${o.customer.phone} with the payment details${process.env.PAYMENT_DETAILS ? ':<br><br>' + process.env.PAYMENT_DETAILS.replace(/\n/g, '<br>') : '.'}<br><br>Delivery across Pakistan is a flat Rs. 500. You will get another email as soon as your payment is received and the order is confirmed.</p>
     <p>Questions? Reply to this email or WhatsApp us at +92 326 7727448.</p>`}
   </div></div>`;
 }
@@ -83,14 +99,16 @@ export default async (req) => {
       const t = nodemailer.createTransport({ service: 'gmail', auth: { user, pass } });
       const owner = process.env.OWNER_EMAIL || user;
       await t.sendMail({ from: `"${SHOP}" <${user}>`, to: customer.email, replyTo: owner,
-        subject: `Order ${order.id} received — advance payment needed — ${SHOP}`, html: emailHtml(order, false) });
+        subject: `Order ${order.id} received — advance payment needed — ${SHOP}`, html: emailHtml(order, false),
+        text: textFor(order) });
       emailSent = true;
       await t.sendMail({ from: `"${SHOP} Orders" <${user}>`, to: owner, replyTo: customer.email,
         subject: `🏺 NEW ORDER ${order.id} — ${rs(order.total)}`, html: emailHtml(order, true) });
     } catch (e) { console.error('Email failed', e); }
   } else console.warn('GMAIL_USER / GMAIL_APP_PASSWORD not set — emails skipped');
 
-  return json({ ok: true, orderId: order.id, total: order.total, deliveryFee, emailSent });
+  return json({ ok: true, orderId: order.id, total: order.total, deliveryFee, emailSent,
+    advance: advanceFor(order.total), paymentDetails: (process.env.PAYMENT_DETAILS || '').replace(/\\n/g, '\n') });
 };
 
 export const config = { path: '/api/place-order' };
