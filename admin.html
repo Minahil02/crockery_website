@@ -19,6 +19,7 @@ ul{margin:.4rem 0;padding-left:1.2rem}.bar{display:flex;gap:.6rem;flex-wrap:wrap
 <script>
 const $=id=>document.getElementById(id);
 const rs=n=>'Rs. '+Number(n).toLocaleString();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ST=['New','Payment received','Shipped','Delivered','Cancelled'];
 async function load(){
   const r=await fetch('/api/orders',{headers:{'x-admin-password':$('pw').value}});
@@ -29,8 +30,8 @@ async function load(){
   $('list').innerHTML='<div class="bar"><b>'+d.orders.length+' orders</b><button onclick="load()">Refresh</button><button onclick="testMail()" style="background:#B08D4F">Send test email</button></div>'+
   d.orders.map(o=>`<div class="o"><h3><span>${o.id}</span><span class="t">${rs(o.total)}</span></h3>
   <div class="m">${new Date(o.date).toLocaleString()}</div>
-  <ul>${o.items.map(i=>`<li>${i.name} × ${i.qty} — ${rs(i.price*i.qty)}</li>`).join('')}<li>Delivery — ${rs(o.deliveryFee)}</li></ul>
-  <div><b>${o.customer.name}</b> · <a href="tel:${o.customer.phone}">${o.customer.phone}</a> · ${o.customer.email}<br>${o.customer.address}${o.customer.note?'<br><i>'+o.customer.note+'</i>':''}</div>
+  <ul>${o.items.map(i=>`<li>${esc(i.name)} × ${i.qty} — ${rs(i.price*i.qty)}</li>`).join('')}<li>Delivery — ${rs(o.deliveryFee)}</li></ul>
+  <div><b>${esc(o.customer.name)}</b> · <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a> · ${esc(o.customer.email)}<br>${esc(o.customer.address)}${o.customer.note?'<br><i>'+esc(o.customer.note)+'</i>':''}</div>${o.pricesChecked===false?'<p style="color:#B3261E"><b>Check the prices on this order.</b></p>':''}
   <p><a href="https://wa.me/${o.customer.phone.replace(/\D/g,'').replace(/^0/,'92')}" target="_blank">WhatsApp customer</a>
   &nbsp; Status: <select onchange="setSt('${o.id}',this.value)">${ST.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></p></div>`).join('');
 }

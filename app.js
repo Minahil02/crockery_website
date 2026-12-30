@@ -329,7 +329,8 @@ const DB = {
       try {
         const parsed = JSON.parse(existing);
         // Force reseed if version mismatch OR products missing/empty
-        if (parsed._seedVersion !== this._seedVersion || !parsed.products || parsed.products.length === 0) {
+        // OR the product list above was edited (so price changes reach returning visitors)
+        if (parsed._seedVersion !== this._seedVersion || JSON.stringify(parsed.products) !== JSON.stringify(PRODUCT_SEED)) {
           needSeed = true;
         }
       } catch (e) { needSeed = true; }
@@ -581,9 +582,9 @@ function saveCart() { localStorage.setItem('desipanday_cart', JSON.stringify(car
 // Re-price (and clamp quantities of) anything already in the cart,
 // so sale changes and one-piece rules apply to older saved carts too.
 function repriceCart() {
-  cart = cart.map(i => {
+  // Products removed from the shop are dropped from saved carts
+  cart = cart.filter(i => DB.getProduct(i.id)).map(i => {
     const fresh = DB.getProduct(i.id);
-    if (!fresh) return i;
     const max = maxQtyFor(fresh);
     return { ...i, price: fresh.price, originalPrice: fresh.originalPrice, onSale: fresh.onSale, salePercent: fresh.salePercent, qty: Math.min(i.qty, max) };
   });
@@ -787,6 +788,8 @@ async function confirmOrder() {
       btn.style.display = 'none';
       return;
     }
+    // Something the customer can fix (missing details, changed price)
+    if (r.status === 400 || r.status === 409) { alert(data.error || 'Please check your details.'); btn.disabled = false; btn.innerHTML = btnHTML; return; }
     // Server answered but could not save the order: tell the customer, do NOT hide it
     showToast('✦ ' + (data.error || 'Sorry, we could not place your order. Please try again.'));
     alert('ORDER ERROR (' + r.status + '): ' + (data.error || 'unknown') + '\nPlease send a screenshot of this to the shop.');
@@ -1078,10 +1081,20 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
   const fType    = document.getElementById('ftype').value;
   const fMessage = document.getElementById('fmessage').value;
 
-  await API.submitEnquiry({ name: fName, email: fEmail, type: fType, message: fMessage });
-  await notifyShopOfEnquiry(fName, fEmail, fType, fMessage);
+  let error = '';
+  try {
+    const r = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: fName, email: fEmail, type: fType, message: fMessage,
+        website: (document.getElementById('fwebsite') || {}).value || '' })
+    });
+    const data = await r.json();
+    if (!r.ok || !data.ok) error = data.error || 'Your message could not be sent.';
+  } catch (err) { error = 'Your message could not be sent.'; }
 
   btn.textContent = 'Send Message'; btn.disabled = false;
+  if (error) { alert(error + ' You can also reach us on WhatsApp: +92 326 7727448.'); return; }
   document.getElementById('formSuccess').classList.add('show');
   e.target.reset();
   setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 6500);
