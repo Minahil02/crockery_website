@@ -711,6 +711,7 @@ function checkout() {
               `<option value="${key}" ${key === initialZone ? 'selected' : ''}>Delivery to: ${z.label}</option>`
             ).join('')}
           </select>
+          <p style="font-size:.88rem;line-height:1.5;margin:.6rem 0 0">Outside Pakistan? Please <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello Desi Panday, I would like to order from outside Pakistan. My country is: ')}" target="_blank" rel="noopener" style="color:var(--copper);font-weight:700">ask us on WhatsApp</a> first. We will tell you the shipping cost to your country.</p>
         </div>
         <div class="form-group">
           <textarea id="coAddress" rows="2"  placeholder="Delivery Address *"></textarea>
