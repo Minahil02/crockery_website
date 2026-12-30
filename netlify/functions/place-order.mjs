@@ -61,9 +61,9 @@ function newOrderId() {
 function emailHtml(o, forOwner) {
   const rows = o.items.map(i =>
     `<tr><td style="padding:6px 0">${i.name} × ${i.qty}</td><td style="padding:6px 0;text-align:right">${rs(i.price * i.qty)}</td></tr>`).join('');
-  return `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#14241E">
-  <div style="background:#1F4D3F;color:#F8F4EA;padding:22px;text-align:center"><h2 style="margin:0;font-weight:600">${SHOP}</h2>
-  <div style="color:#E3CB92;font-size:13px;letter-spacing:2px">COPPER &amp; BRASS · LAHORE</div></div>
+  return `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#35141A">
+  <div style="background:#7A1F2B;color:#FFF9F4;padding:22px;text-align:center"><h2 style="margin:0;font-weight:600">${SHOP}</h2>
+  <div style="color:#F2C9A4;font-size:13px;letter-spacing:2px">COPPER &amp; BRASS · LAHORE</div></div>
   <div style="padding:22px;background:#FFFDF8;border:1px solid #E6DFCB">
   <h3 style="margin-top:0">${forOwner ? 'New order received' : 'Thank you, ' + o.customer.name + '! We have received your order.'}</h3>
   ${forOwner && !o.pricesChecked ? '<p style="background:#FBE9E7;padding:12px;border-left:3px solid #B3261E"><b>Check the prices on this order.</b> The website could not verify them automatically.</p>' : ''}
@@ -74,7 +74,7 @@ function emailHtml(o, forOwner) {
   <p><b>Delivery to:</b><br>${o.customer.name}<br>${o.customer.address}<br>${o.customer.phone}</p>
   ${o.customer.note ? `<p><b>Note:</b> ${o.customer.note}</p>` : ''}
   ${forOwner ? `<p><b>Customer email:</b> ${o.customer.email}</p>` :
-   `<p style="background:#F8F4EA;padding:12px;border-left:3px solid #B08D4F"><b>Your order is not confirmed yet.</b> It will be confirmed once we receive an advance payment${advanceFor(o.total) ? ' of <b>' + rs(advanceFor(o.total)) + '</b>' : ''}. We will contact you on ${o.customer.phone} with the payment details${process.env.PAYMENT_DETAILS ? ':<br><br>' + process.env.PAYMENT_DETAILS.replace(/\n/g, '<br>') : '.'}<br><br>Delivery across Pakistan is a flat Rs. 500. You will get another email as soon as your payment is received and the order is confirmed.</p>
+   `<p style="background:#FFF9F4;padding:12px;border-left:3px solid #A8581F"><b>Your order is not confirmed yet.</b> It will be confirmed once we receive an advance payment${advanceFor(o.total) ? ' of <b>' + rs(advanceFor(o.total)) + '</b>' : ''}. We will contact you on ${o.customer.phone} with the payment details${process.env.PAYMENT_DETAILS ? ':<br><br>' + process.env.PAYMENT_DETAILS.replace(/\n/g, '<br>') : '.'}<br><br>Delivery across Pakistan is a flat Rs. 500. You will get another email as soon as your payment is received and the order is confirmed.</p>
     <p>Questions? Reply to this email or WhatsApp us at +92 326 7727448.</p>`}
   </div></div>`;
 }
