@@ -217,20 +217,20 @@ const PRODUCT_SEED = [
   {
     id: 42, category: 'antique', badge: 'Brass',
     image: 'images/brass2.jpeg',
-    name: 'Brass Ashtray — Design 2',
+    name: 'Hammered Brass Ashtray on Three Legs',
     images: [],
-    shortDesc: 'Handcrafted solid brass ashtray',
-    fullDesc: 'A handcrafted solid brass ashtray with a polished finish. Heavy, stable and built to last.',
+    shortDesc: 'Hammered brass bowl on three slim legs',
+    fullDesc: 'A solid brass ashtray with a hammered bowl, standing on three slim legs. Heavy, stable and built to last.',
     price: 2000, material: 'Brass', origin: 'Lahore Workshop',
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single piece', weight: 0.5
   },
   {
     id: 43, category: 'antique', badge: 'Brass',
     image: 'images/brass3.jpeg',
-    name: 'Brass Ashtray — Design 3',
+    name: 'Engraved Brass Ashtray',
     images: [],
-    shortDesc: 'Handcrafted solid brass ashtray',
-    fullDesc: 'A handcrafted solid brass ashtray with a polished finish. Heavy, stable and built to last.',
+    shortDesc: 'Polished brass with an engraved rim',
+    fullDesc: 'A solid brass ashtray with a polished bowl and a finely engraved rim. Heavy, stable and built to last.',
     price: 2000, material: 'Brass', origin: 'Lahore Workshop',
     technique: 'Hand Finishing', era: 'Traditional', dimensions: 'Single piece', weight: 0.5
   },  {
