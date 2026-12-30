@@ -256,9 +256,9 @@ const PRODUCT_SEED = [
     image: 'images/copper_daig (1).jpeg',
     name: 'Pure Copper Deghchi — Small',
     images: ['images/copper_daig (1)', 'images/copper_daig (2)', 'images/copper_daig (3)', 'images/copper_daig (4)', 'images/copper_daig (5)'],
-    shortDesc: 'Small hand-hammered pure copper deghchi with lid',
-    fullDesc: 'A small pure copper deghchi with a hand-hammered body and a fitted lid, made in our Lahore workshop. Perfect for cooking and serving rice, curries and everyday meals.',
-    price: 12199, material: 'Pure Copper', origin: 'Lahore Workshop',
+    shortDesc: 'Small hand-hammered copper deghchi with lid and kalai lining',
+    fullDesc: 'A small pure copper deghchi with a hand-hammered body, a fitted lid and a food-safe kalai (tin) lining inside. Perfect for cooking and serving rice, curries and everyday meals.',
+    price: 12199, material: 'Pure Copper, kalai-lined', origin: 'Lahore Workshop',
     technique: 'Hand Hammering', era: 'Traditional', dimensions: 'Small, with lid', weight: 2.0
   },
   {
