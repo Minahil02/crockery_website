@@ -549,7 +549,7 @@ h1, h2, h3, h4, .section-title, .nav-brand-name, .cart-header h3, .co-header h3,
 /* Handi logo */
 .nav-logo { gap: .55rem; }
 .nav-utensils-img { width: auto !important; height: 60px !important; border-radius: 0 !important; background: none !important; }
-.footer-utensils-img { width: 128px !important; height: 128px !important; padding: 12px; object-fit: contain !important; background: #FBEFE0 !important; }
+.footer-utensils-img { width: 128px !important; height: 128px !important; padding: 12px; object-fit: contain !important; background: #FDF2E3 !important; }
 .nav-word { height: 36px; width: auto; display: block; margin-top: 4px; }
 @media (max-width: 600px) { .nav-utensils-img { height: 50px !important; } .nav-word { height: 30px; } .nav-brand-tagline { display: none; } }
 @media (max-width: 350px) { .nav-word { height: 24px; } }
