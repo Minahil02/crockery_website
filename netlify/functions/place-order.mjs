@@ -61,9 +61,9 @@ function newOrderId() {
 function emailHtml(o, forOwner) {
   const rows = o.items.map(i =>
     `<tr><td style="padding:6px 0">${i.name} × ${i.qty}</td><td style="padding:6px 0;text-align:right">${rs(i.price * i.qty)}</td></tr>`).join('');
-  return `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#17302A">
-  <div style="background:#00513E;color:#FFF9F4;padding:22px;text-align:center"><h2 style="margin:0;font-weight:600">${SHOP}</h2>
-  <div style="color:#F0CFA0;font-size:13px;letter-spacing:2px">COPPER &amp; BRASS · LAHORE</div></div>
+  return `<div style="font-family:Georgia,serif;max-width:560px;margin:auto;color:#35141A">
+  <div style="background:#7A1F2B;color:#FFF9F4;padding:22px;text-align:center"><h2 style="margin:0;font-weight:600">${SHOP}</h2>
+  <div style="color:#F2C9A4;font-size:13px;letter-spacing:2px">COPPER &amp; BRASS · LAHORE</div></div>
   <div style="padding:22px;background:#FFFDF8;border:1px solid #E6DFCB">
   <h3 style="margin-top:0">${forOwner ? 'New order received' : 'Thank you, ' + o.customer.name + '! We have received your order.'}</h3>
   ${forOwner && !o.pricesChecked ? '<p style="background:#FBE9E7;padding:12px;border-left:3px solid #B3261E"><b>Check the prices on this order.</b> The website could not verify them automatically.</p>' : ''}
