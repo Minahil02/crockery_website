@@ -553,3 +553,20 @@ h1, h2, h3, h4, .section-title, .nav-brand-name, .cart-header h3, .co-header h3,
 .nav-word { height: 36px; width: auto; display: block; margin-top: 4px; }
 @media (max-width: 600px) { .nav-utensils-img { height: 50px !important; } .nav-word { height: 30px; } .nav-brand-tagline { display: none; } }
 @media (max-width: 350px) { .nav-word { height: 24px; } }
+
+/* Our aim */
+.k-aim { background: var(--copper); color: #E3EEE8; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 5vw; align-items: center; padding: 5.5rem 8vw; }
+.k-aim-photo { margin: 0; aspect-ratio: 4/5; max-height: 560px; width: 100%; border-radius: 999px 999px 18px 18px; overflow: hidden; border: 8px solid #F6DCC8; }
+.k-aim-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.k-aim h2 { color: #fff; font-size: clamp(2.1rem, 3.8vw, 3.3rem); line-height: 1.14; }
+.k-aim p { font-size: 1.1rem; max-width: 36rem; }
+.k-aim .k-aim-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 1.7rem; line-height: 2.3; color: #F0CFA0; text-align: left; margin: .3rem 0 .6rem; }
+.k-aim ul { list-style: none; margin: 1.8rem 0 0; padding: 0; max-width: 38rem; }
+.k-aim li { padding: .95rem 0; border-top: 1px solid rgba(255,255,255,.22); }
+.k-aim li b { color: #F0CFA0; }
+@media (max-width: 900px) {
+  .k-aim { grid-template-columns: 1fr; padding: 3.4rem 6vw; gap: 2rem; }
+  .k-aim-photo { max-width: 250px; margin: 0 auto; }
+  .k-aim .k-aim-ur { font-size: 1.35rem; }
+  .k-aim p { font-size: 1.02rem; }
+}
