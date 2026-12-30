@@ -544,3 +544,4 @@ h1, h2, h3, h4, .section-title, .nav-brand-name, .cart-header h3, .co-header h3,
   .filter-btn { font-size: .84rem; padding: .45rem 1rem; min-height: 38px; }
 }
 @media (max-width: 600px) { .card-img { height: auto !important; aspect-ratio: 1 !important; } }
+@media (max-width: 350px) { .card-body { padding-inline: .5rem; } .card-price { font-size: .8rem; } .card-add { padding: .3rem .6rem; font-size: .74rem; } }
