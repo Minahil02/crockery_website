@@ -527,3 +527,20 @@ h1, h2, h3, h4, .section-title, .nav-brand-name, .cart-header h3, .co-header h3,
 .footer-brand-name, .heritage-note-title { letter-spacing: .02em !important; text-transform: none; }
 @media (max-width: 900px) { .k-hero h1 { font-size: clamp(2.3rem, 10vw, 3.3rem); } .k-room b { font-size: 1.15rem; } }
 @media (max-width: 600px) { .card-name { font-size: .95rem; } }
+
+/* Phones: compact cards and buttons */
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  .card-body { padding: .65rem .7rem .7rem; }
+  .card-category { font-size: .74rem; }
+  .card-name { font-size: .86rem; line-height: 1.35; }
+  .card-footer { flex-direction: row; align-items: center; justify-content: space-between; gap: .3rem; padding-top: .45rem; }
+  .card-price { font-size: .9rem; white-space: nowrap; }
+  .card-add { position: relative; width: auto; min-height: 0; padding: .32rem .8rem; font-size: .78rem; line-height: 1.4; }
+  .card-add::after { content: ''; position: absolute; inset: -9px -8px; }   /* keeps it easy to tap */
+  .btn { font-size: .9rem; padding: .68rem 1.15rem; }
+  .k-actions { flex-wrap: nowrap; gap: .6rem; }
+  .k-actions .btn { flex: 0 1 auto; width: auto; white-space: nowrap; }
+  .filter-btn { font-size: .84rem; padding: .45rem 1rem; min-height: 38px; }
+}
+@media (max-width: 600px) { .card-img { height: auto !important; aspect-ratio: 1 !important; } }
