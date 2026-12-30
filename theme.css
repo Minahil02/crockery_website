@@ -3,7 +3,7 @@
    Maroon, copper, blush and soft ivory
    Loaded AFTER style.css.
    ═══════════════════════════════════════════════════════════ */
-@font-face { font-family: 'Yeseva One'; src: url('fonts/yeseva-one.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Marcellus'; src: url('fonts/marcellus.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Mulish'; src: url('fonts/mulish.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
 
 :root {
@@ -38,10 +38,10 @@
   --shadow-deep:   rgba(63,14,21,0.24);
   --glow:          rgba(168,88,31,0.28);
 
-  --ff-display:  'Yeseva One', Georgia, serif;
+  --ff-display:  'Marcellus', Georgia, serif;
   --ff-body:     'Mulish', 'Helvetica Neue', Arial, sans-serif;
   --ff-accent:     'Mulish', 'Helvetica Neue', Arial, sans-serif;
-  --ff-script:   'Yeseva One', Georgia, serif;
+  --ff-script:   'Marcellus', Georgia, serif;
 }
 
 html { font-size: 18px; }
@@ -517,3 +517,31 @@ h1, h2, h3, h4, .section-title, .nav-brand-name, .cart-header h3, .co-header h3,
 /* Closed side panels must not show at the screen edge */
 .cart-sidebar, .policy-modal { transition: transform .4s ease, visibility .4s; }
 .cart-sidebar:not(.open), .policy-modal:not(.open) { visibility: hidden; }
+
+/* Softer type: Marcellus for headings, Mulish for product names */
+.k-hero h1 { font-size: clamp(2.7rem, 4.7vw, 4.7rem); line-height: 1.12; }
+.card-name { font-family: var(--ff-body); font-size: 1.08rem; font-weight: 700 !important; line-height: 1.35; }
+.cart-item-name { font-family: var(--ff-body); font-weight: 700 !important; }
+.k-care dt { font-size: 1.32rem; }
+.k-room b { font-size: 1.4rem; }
+.footer-brand-name, .heritage-note-title { letter-spacing: .02em !important; text-transform: none; }
+@media (max-width: 900px) { .k-hero h1 { font-size: clamp(2.3rem, 10vw, 3.3rem); } .k-room b { font-size: 1.15rem; } }
+@media (max-width: 600px) { .card-name { font-size: .95rem; } }
+
+/* Phones: compact cards and buttons */
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  .card-body { padding: .65rem .7rem .7rem; }
+  .card-category { font-size: .74rem; }
+  .card-name { font-size: .86rem; line-height: 1.35; }
+  .card-footer { flex-direction: row; align-items: center; justify-content: space-between; gap: .3rem; padding-top: .45rem; }
+  .card-price { font-size: .9rem; white-space: nowrap; }
+  .card-add { position: relative; width: auto; min-height: 0; padding: .32rem .8rem; font-size: .78rem; line-height: 1.4; }
+  .card-add::after { content: ''; position: absolute; inset: -9px -8px; }   /* keeps it easy to tap */
+  .btn { font-size: .9rem; padding: .68rem 1.15rem; }
+  .k-actions { flex-wrap: nowrap; gap: .6rem; }
+  .k-actions .btn { flex: 0 1 auto; width: auto; white-space: nowrap; }
+  .filter-btn { font-size: .84rem; padding: .45rem 1rem; min-height: 38px; }
+}
+@media (max-width: 600px) { .card-img { height: auto !important; aspect-ratio: 1 !important; } }
+@media (max-width: 350px) { .card-body { padding-inline: .5rem; } .card-price { font-size: .8rem; } .card-add { padding: .3rem .6rem; font-size: .74rem; } }
