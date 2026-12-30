@@ -132,7 +132,7 @@ const PRODUCT_SEED = [
     image: 'images/1.jpg',
     name: 'Hammered Copper Glass — Collared Design',
     shortDesc: 'Hand-hammered pure copper glass with a collared rim',
-    fullDesc: 'This hand-hammered copper glass carries the ancient tradition of the subcontinent, finished with an elegant collared rim for a comfortable grip and a refined silhouette. Each dimple is struck individually by a craftsman\'s hammer, creating a surface that catches the light like a constellation. Perfect for lassi, water, or as a decorative piece.',
+    fullDesc: 'This hand-hammered copper glass carries the ancient tradition of the subcontinent, finished with an elegant collared rim for a comfortable grip and a refined silhouette. Each dimple is struck individually by a craftsman\'s hammer, creating a surface that catches the light like a constellation. Perfect for serving water, or as a decorative piece.',
     price: 3800, material: 'Pure Copper', origin: 'Lahore Workshop',
     technique: 'Hand Hammering', era: 'Mughal-Inspired', dimensions: '10cm tall, 250ml', weight: 0.15
   },
@@ -150,7 +150,7 @@ const PRODUCT_SEED = [
     image: 'images/kashmiri.jpeg',
     name: 'Copper Kashmiri Glass — Handmade Engraved',
     shortDesc: 'Hand-engraved Kashmiri-style pure copper glass',
-    fullDesc: 'A pure copper glass hand-engraved in the intricate floral style of Kashmiri metalwork. Each piece is individually etched by hand, so no two glasses are ever quite identical. Lightweight yet sturdy, it brings a touch of heritage craftsmanship to everyday water or lassi.',
+    fullDesc: 'A pure copper glass hand-engraved in the intricate floral style of Kashmiri metalwork. Each piece is individually etched by hand, so no two glasses are ever quite identical. Lightweight yet sturdy, it brings a touch of heritage craftsmanship to everyday water.',
     price: 2999, material: 'Pure Copper', origin: 'Lahore Workshop, Kashmiri-Inspired Design',
     technique: 'Hand Engraving', era: 'Kashmiri-Inspired', dimensions: '400ml capacity', weight: 0.14
   },
@@ -319,6 +319,18 @@ function maxQtyFor(p) {
   return CONFIG.singlePieceCategories.includes(p.category) ? 1 : Infinity;
 }
 
+// Kitchen groups used by the filter buttons and "What are you shopping for?".
+// The numbers are product ids from PRODUCT_SEED. A product can be in several groups.
+const PRODUCT_GROUPS = {
+  water:   [10, 11, 20, 1, 21],
+  cooking: [46, 39, 31],
+  chai:    [30, 36, 31, 47],
+  dawat:   [44, 33, 38, 45, 30],
+  gifts:   [21, 20, 10, 31, 38, 45, 36, 30]
+};
+const SHOW_LAST = [42, 43];   // shown at the end of the full list
+const CATEGORY_LABELS = { bottles: 'Bottles', mugs: 'Glasses', antique: 'Antique', bowls: 'Brass bowls', cookware: 'Cookware', new: 'New' };
+
 const DB = {
   _key: 'desipanday_db',
   _seedVersion: 35,  // bumped — added antique brass collection + cezve
@@ -362,7 +374,11 @@ const DB = {
   write(data) { localStorage.setItem(this._key, JSON.stringify(data)); },
   getProducts(filter = 'all') {
     const db = this.read();
-    return (filter === 'all' ? db.products : db.products.filter(p => p.category === filter)).map(applySale);
+    let list;
+    if (PRODUCT_GROUPS[filter]) list = PRODUCT_GROUPS[filter].map(id => db.products.find(p => p.id === id)).filter(Boolean);
+    else if (filter === 'all') list = [...db.products].sort((a, b) => SHOW_LAST.includes(a.id) - SHOW_LAST.includes(b.id));
+    else list = db.products.filter(p => p.category === filter);
+    return list.map(applySale);
   },
   getProduct(id) { return applySale(this.read().products.find(p => p.id === id) || null); },
   saveEnquiry(e) {
@@ -619,7 +635,7 @@ function updateCartUI() {
   const footer    = document.getElementById('cartFooter');
 
   if (!cart.length) {
-    container.innerHTML = '<div class="cart-empty">Your cart is empty, yet the craftsman awaits.</div>';
+    container.innerHTML = '<div class="cart-empty">Your cart is empty. Add something you love.</div>';
     footer.style.display = 'none';
     return;
   }
@@ -778,7 +794,7 @@ async function confirmOrder() {
           <strong>Order ${data.orderId} received!</strong>
           <p>Thank you, ${name}. We have received your order.</p>
           <p style="font-size:0.9rem">${data.emailSent ? `We have emailed your order details to <b>${email}</b>. <b>Please check your Spam or Promotions folder</b> if you don't see it in your inbox.` : `We will contact you on ${phone} to confirm.`}</p>
-          <div style="font-size:0.85rem;opacity:0.9;text-align:left;background:rgba(176,141,79,.12);padding:.7rem .9rem;border-radius:8px;margin-top:.6rem">
+          <div style="font-size:0.85rem;opacity:0.9;text-align:left;background:rgba(168,88,31,.12);padding:.7rem .9rem;border-radius:8px;margin-top:.6rem">
             <b>Your order is not confirmed yet.</b> It is confirmed once we receive an advance payment${data.advance ? ' of <b>Rs. ' + Number(data.advance).toLocaleString() + '</b>' : ''}.
             ${data.paymentDetails ? '<br><br>' + String(data.paymentDetails).replace(/\n/g, '<br>') : '<br>We will contact you on ' + phone + ' with the payment details.'}
           </div>
@@ -867,7 +883,7 @@ async function loadProducts(filter = 'all') {
         ${p.onSale ? `<div class="card-sale">${CONFIG.sale.label}</div>` : ''}
       </div>
       <div class="card-body">
-        <div class="card-category">${p.category}</div>
+        <div class="card-category">${CATEGORY_LABELS[p.category] || p.category}</div>
         <div class="card-name">${p.name}</div>
         <div class="card-desc">${p.shortDesc}</div>
         <div class="card-footer">
@@ -1012,7 +1028,7 @@ async function openModal(id) {
       </div>
     </div>
     <div class="modal-body">
-      <div class="modal-category">${currentProduct.category} · ${currentProduct.era}</div>
+      <div class="modal-category">${CATEGORY_LABELS[currentProduct.category] || currentProduct.category}</div>
       <div class="modal-name">${currentProduct.name}</div>
       <div class="modal-desc">${currentProduct.fullDesc}</div>
       <div class="modal-details">
@@ -1061,13 +1077,19 @@ function closeModal() {
 // ═══════════════════════════════════════════════
 // FILTERS
 // ═══════════════════════════════════════════════
-document.querySelectorAll('.filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    loadProducts(btn.dataset.filter);
-  });
-});
+function setFilter(filter) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+  loadProducts(filter);
+}
+document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => setFilter(btn.dataset.filter)));
+
+// Used by the kitchen tiles and the gift button
+function shopFor(filter) {
+  setFilter(filter);
+  document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+  const b = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+  if (b) b.parentElement.scrollLeft = b.offsetLeft - 24;
+}
 
 // ═══════════════════════════════════════════════
 // CONTACT FORM

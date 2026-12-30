@@ -14,16 +14,16 @@
   <link rel="canonical" href="https://desipanday.com/" />
 
   <!-- ═══ FAVICON & THEME ═══ -->
-  <link rel="icon" type="image/png" href="images/utensils.png" />
+  <link rel="icon" type="image/png" href="images/logo-mark.png" />
   <link rel="apple-touch-icon" href="images/icon-192.png" />
-  <meta name="theme-color" content="#1F4D3F" />
+  <meta name="theme-color" content="#7A1F2B" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Desi Panday" />
 
   <!-- ═══ LCP PRELOAD (largest image above fold) ═══ -->
-  <link rel="preload" as="image" href="images/19.jpg" />
+  <link rel="preload" as="image" href="images/kitchen-hero.jpg" />
 
   <!-- ═══ OPEN GRAPH (Facebook, WhatsApp previews) ═══ -->
   <meta property="og:type" content="website" />
@@ -199,10 +199,7 @@
   </script>
 
   <!-- ═══ FONTS ═══ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Italianno&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/yeseva-one.woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="theme.css" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -318,8 +315,8 @@
   <!-- NOISE TEXTURE OVERLAY -->
   <div class="noise-overlay"></div>
 
-  <!-- NEW YEAR ANNOUNCEMENT BAR -->
-  <div class="ny-bar"><span class="spark">&#10022;</span><span><b>New Year Collection</b></span><span class="spark hide-m">&#10022;</span><span class="hide-m">Flat Rs. 500 delivery across Pakistan</span><span class="spark">&#10022;</span></div>
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="ny-bar"><span><b>New Year Collection</b></span><span>Rs. 500 delivery across Pakistan</span></div>
 
   <!-- NAV OVERLAY (dark backdrop) -->
   <div class="nav-overlay" id="navOverlay" onclick="closeMenu()"></div>
@@ -327,10 +324,10 @@
   <!-- NAVIGATION -->
   <nav class="nav" id="navbar">
     <div class="nav-logo" onclick="location.href='#home'">
-      <img src="images/utensils.png" alt="DeSi Paanday" class="nav-utensils-img" />
+      <img src="images/logo-mark.png" alt="" class="nav-utensils-img" />
       <div class="nav-brand-text">
         <span class="nav-brand-name">Desi Panday</span>
-        <span class="nav-brand-tagline">Handcrafted Copper · Lahore</span>
+        <span class="nav-brand-tagline">Har Ghar Mein Copper</span>
       </div>
     </div>
     <ul class="nav-links" id="navLinks">
@@ -351,84 +348,56 @@
   </nav>
 
   <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="shape shape-3"></div>
-    </div>
-    <div class="hero-content">
-      <div class="hero-eyebrow">New Year Collection &middot; Lahore</div>
-      <h1 class="hero-title">
-        <span class="title-line">Heirloom Copper &amp; Brass</span>
-        <span class="title-line italic">for the New Year</span>
-      </h1>
-      <p class="hero-desc">Hand-hammered copper and heritage brass, made in our Lahore workshop &mdash; crafted to be treasured for years, not just for one season.</p>
-      <div class="hero-cta-group">
-        <a href="#collection" class="btn btn-primary">Explore Collection</a>
-        <a href="#about" class="btn btn-ghost">Our Story</a>
+  <section class="k-hero" id="home">
+    <div class="k-hero-text">
+      <h1>Bring the warmth of copper into your kitchen</h1>
+      <p>Hand-hammered bottles, cookware and serving pieces for everyday meals, evening chai and a table full of guests.</p>
+      <div class="k-actions">
+        <a href="#collection" class="btn btn-primary">Shop the collection</a>
+        <a href="#collection" class="btn btn-ghost" onclick="shopFor('gifts');return false;">Find a gift</a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <figure class="arch a1"><img src="images/copper-cezve.jpg.jpeg" alt="" onerror="imgFallback(this,'')"></figure>
-      <figure class="arch a2"><img src="images/royal-brass-tea-set.jpg.jpeg" alt="" onerror="imgFallback(this,'')"></figure>
-      <figure class="arch a3"><img src="images/brass-traditional-serving-bowl.jpg.jpeg" alt="" onerror="imgFallback(this,'')"></figure>
-    <div class="hero-stamp">
-      <svg viewBox="0 0 160 160" class="stamp-svg">
-        <defs>
-          <path id="stampCircle" d="M 80,80 m -62,0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0"/>
-        </defs>
-        <text class="stamp-text">
-          <textPath href="#stampCircle" startOffset="0%">
-            ✦ HANDCRAFTED · LAHORE · SINCE GENERATIONS · PURE COPPER ·
-          </textPath>
-        </text>
-        <circle cx="80" cy="80" r="44" fill="none" stroke="rgba(160,72,26,0.35)" stroke-width="0.8"/>
-        <text x="80" y="76" text-anchor="middle" class="stamp-center-top">دیسی</text>
-        <text x="80" y="94" text-anchor="middle" class="stamp-center-bot">پانڈے</text>
-      </svg>
+    <div class="k-wall">
+      <figure class="k-niche big"><img src="images/kitchen-hero.jpg" alt="Copper bottle, glass, handi and hammered serving plate on a kitchen table" fetchpriority="high"></figure>
+      <figure class="k-niche small"><img src="images/room-gift.jpg" alt="Engraved copper Kashmiri glass"></figure>
     </div>
-    </div>
-    <div class="hero-scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-
   </section>
-
-  <!-- MARQUEE BAND -->
-  <div class="marquee-band">
-    <div class="marquee-track">
-      <span>Pure Copper Water Bottles</span><span class="sep">◆</span>
-      <span>Hand-Hammered Copper Glasses</span><span class="sep">◆</span>
-      <span>Pure Copper Crockery</span><span class="sep">◆</span>
-      <span>Sourced from Gujranwala</span><span class="sep">◆</span>
-      <span>Cash on Delivery Pakistan</span><span class="sep">◆</span>
-      <span>Wazirabad Copper Works</span><span class="sep">◆</span>
-      <span>Pure Copper Water Bottles</span><span class="sep">◆</span>
-      <span>Hand-Hammered Copper Glasses</span><span class="sep">◆</span>
-      <span>Pure Copper Crockery</span><span class="sep">◆</span>
-      <span>Sourced from Gujranwala</span><span class="sep">◆</span>
-    </div>
+  <div class="k-facts">
+    <p>Hammered and engraved by hand</p>
+    <p>Rs. 500 delivery anywhere in Pakistan</p>
+    <p>Real people on WhatsApp to help you choose</p>
   </div>
+
+  <!-- SHOP BY KITCHEN NEED -->
+  <section class="k-rooms" id="kitchen">
+    <h2>What are you shopping for?</h2>
+    <p>Pick a corner of your kitchen and see what suits it.</p>
+    <div class="k-room-grid">
+      <button class="k-room" onclick="shopFor('water')"><span><img src="images/room-water.jpg" alt="" loading="lazy"></span><b>Drinking water</b><small>Bottles and glasses</small></button>
+      <button class="k-room" onclick="shopFor('cooking')"><span><img src="images/room-cook.jpg" alt="" loading="lazy"></span><b>Cooking</b><small>Deghchi and patili</small></button>
+      <button class="k-room" onclick="shopFor('chai')"><span><img src="images/room-chai.jpg" alt="" loading="lazy"></span><b>Chai and kehwa</b><small>Tea sets and dallah</small></button>
+      <button class="k-room" onclick="shopFor('dawat')"><span><img src="images/room-dawat.jpg" alt="" loading="lazy"></span><b>Dawat table</b><small>Plates, bowls and trays</small></button>
+      <button class="k-room" onclick="shopFor('gifts')"><span><img src="images/room-gift.jpg" alt="" loading="lazy"></span><b>Gifts</b><small>Pieces worth giving</small></button>
+    </div>
+  </section>
 
   <!-- COLLECTION -->
   <section class="collection" id="collection">
     <div class="section-header">
       <div class="section-ornament">✦ ✦ ✦</div>
-      <h2 class="section-title">The Collection</h2>
-      <p class="section-sub">Pure copper bottles and handcrafted glasses — made for everyday use</p>
+      <h2 class="section-title">The collection</h2>
+      <p class="section-sub">Tap any piece to see more photos, its size and its material.</p>
     </div>
 
     <!-- FILTER -->
     <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All Products</button>
-      <button class="filter-btn" data-filter="bottles">Bottles</button>
-      <button class="filter-btn" data-filter="mugs">Glasses</button>
+      <button class="filter-btn active" data-filter="all">Everything</button>
+      <button class="filter-btn" data-filter="water">Drinking water</button>
+      <button class="filter-btn" data-filter="cooking">Cooking</button>
+      <button class="filter-btn" data-filter="chai">Chai and kehwa</button>
+      <button class="filter-btn" data-filter="dawat">Dawat table</button>
       <button class="filter-btn" data-filter="antique">Antique</button>
-      <button class="filter-btn" data-filter="bowls">Brass Bowls</button>
-      <button class="filter-btn" data-filter="cookware">Cookware</button>
-      <button class="filter-btn" data-filter="new">New</button>
+      <button class="filter-btn" data-filter="gifts">Gifts</button>
     </div>
 
     <!-- PRODUCT GRID -->
@@ -438,20 +407,44 @@
   </section>
 
 
+  <!-- CARE -->
+  <section class="k-care" id="care">
+    <div class="k-care-intro">
+      <h2>Easy to look after</h2>
+      <p>Copper darkens with use. That's normal, and the shine comes back in a minute.</p>
+    </div>
+    <dl>
+      <div><dt>Every day</dt><dd>Wash by hand with mild soap, rinse, and dry with a soft cloth. Keep it out of the dishwasher.</dd></div>
+      <div><dt>To bring back shine</dt><dd>Rub gently with half a lemon and a pinch of salt, then rinse and dry straight away.</dd></div>
+      <div><dt>In copper bottles and glasses</dt><dd>Use them for plain water. Lemon, juice, lassi and other sour drinks react with bare copper.</dd></div>
+      <div><dt>For cooking</dt><dd>Cook in pots with a kalai (tin) lining, and have the kalai redone when copper starts to show through.</dd></div>
+    </dl>
+  </section>
+
+  <!-- GIFTS -->
+  <section class="k-gift">
+    <img src="images/gift-band.jpg" alt="Two hammered copper coffee pots beside a small plant" loading="lazy">
+    <div>
+      <h2>A gift she'll use for years</h2>
+      <p>For a new home, a wedding, Eid or your mother's kitchen. Tell us who it's for and your budget, and we'll suggest a few pieces.</p>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/923267727448?text=Hello%20Desi%20Panday%2C%20please%20help%20me%20choose%20a%20gift.">Ask us on WhatsApp</a>
+    </div>
+  </section>
+
   <!-- HERITAGE GALLERY -->
   <section class="gallery" id="gallery">
     <div id="galleryPhotos" style="display:none">
-      <h2 class="section-title" data-en="Heritage Gallery" data-ur="ہیریٹیج گیلری">Heritage Gallery</h2>
-      <p class="gallery-sub" data-en="Handcrafted brass &amp; copper, made in Lahore" data-ur="لاہور میں ہاتھ سے بنا پیتل اور تانبا">Handcrafted brass &amp; copper, made in Lahore</p>
+      <h2 class="section-title" data-en="Heritage Gallery" data-ur="ہیریٹیج گیلری">More from our shelves</h2>
+      <p class="gallery-sub" data-en="Handcrafted brass &amp; copper, made in Lahore" data-ur="لاہور میں ہاتھ سے بنا پیتل اور تانبا">Brass and copper pieces we have found and restored</p>
       <div class="gallery-grid" id="galleryGrid"></div>
     </div>
     <div class="heritage-note-inner" id="heritageNote">
       <div class="welcome-orn">&#10022; &#10022; &#10022;</div>
-      <h3 class="heritage-note-title">Note on the Beauty of Heritage</h3>
-      <p>At DesiPandy, we believe that every heritage piece carries a story of its own. As these are original, old-world pieces, some may retain minor signs of age, gentle surface marks, or slight imperfections that reflect their history and character.</p>
+      <h3 class="heritage-note-title">About our antique pieces</h3>
+      <p>At Desi Panday, we believe that every heritage piece carries a story of its own. As these are original, old-world pieces, some may retain minor signs of age, gentle surface marks, or slight imperfections that reflect their history and character.</p>
       <p>Although we carefully refurbish and restore each piece with great care and attention, a few natural traces of time may remain. We sincerely apologise for any such imperfections and kindly ask for your understanding.</p>
       <p>For those who cherish heritage, we believe these subtle marks are not flaws, but reminders of the history, craftsmanship, and timeless beauty that make every piece unique.</p>
-      <p class="heritage-thanks">Thank you for appreciating the beauty of the past and trusting DesiPandy to bring it into your home.</p>
+      <p class="heritage-thanks">Thank you for appreciating the beauty of the past and trusting Desi Panday to bring it into your home.</p>
     </div>
   </section>
   <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
@@ -467,7 +460,7 @@
       <div class="about-visual">
         <div class="about-img-frame">
           <div class="about-img-inner">
-            <img src="images/Our story.png" alt="DeSi Paanday Copper Craft — Our Story"
+            <img src="images/story-plate.jpg" alt="Hammered copper plate"
                  style="width: 100%;height: 100%;object-fit:cover;display:block;"
                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="kiln-art" style="display:none">
@@ -484,10 +477,10 @@
       </div>
       <div class="about-text">
         <div class="section-ornament left">— Origin —</div>
-        <h2 class="section-title left">Our Story</h2>
+        <h2 class="section-title left">Our story</h2>
         <p>Desi Panday is based in Lahore, but our copper crockery isn't made here — it comes from Gujranwala and Wazirabad, towns that have been the backbone of Pakistan's metalware industry for generations. That's where the real skill and the right equipment for copper work is.</p>
         <p>We handpick our stock from workshops in these areas and a few other regions known for solid metalwork, checking weight, finish, and hammering quality before anything goes up on the site. Our job is sourcing the best of what's already being made there, and getting it to your door.</p>
-        <p>Because it's hand-hammered, no two pieces are perfectly identical — small variations in the hammer marks are normal, not a flaw. Order online with cash on delivery, and we're one WhatsApp message away if anything's wrong with your order.</p>
+        <p>Because it's hand-hammered, no two pieces are perfectly identical — small variations in the hammer marks are normal, not a flaw. Order online, and we're one WhatsApp message away if anything's wrong with your order.</p>
         <div class="about-stats">
           <div class="stat">
             <span class="stat-num">Gujranwala</span>
@@ -510,8 +503,8 @@
   <section class="testimonials">
     <div class="section-header">
       <div class="section-ornament">✦ ✦ ✦</div>
-      <h2 class="section-title">Voices of Patrons</h2>
-      <button class="btn btn-ghost" onclick="openReviewModal()" style="margin-top:1.1rem">✎ Write a Review</button>
+      <h2 class="section-title">What customers say</h2>
+      <button class="btn btn-ghost" onclick="openReviewModal()" style="margin-top:1.1rem">Write a review</button>
     </div>
     <div class="testimonial-grid" id="testimonialGrid">
       <!-- Rendered by renderReviews() in app.js -->
@@ -523,12 +516,12 @@
     <div class="contact-inner">
       <div class="contact-info">
         <div class="section-ornament left">— Reach Us —</div>
-        <h2 class="section-title left">Get in Touch</h2>
+        <h2 class="section-title left">Get in touch</h2>
         <p>Questions about an order, bulk/wholesale pricing, or a custom piece? Send us a message or reach out on WhatsApp — we usually reply the same day.</p>
         <div class="contact-details">
           <div class="contact-item">
             <span class="contact-icon">◈</span>
-            <span>Lahore,Pakistan</span>
+            <span>Lahore, Pakistan</span>
           </div>
           <div class="contact-item">
             <span class="contact-icon">◈</span>
@@ -571,14 +564,14 @@
   <footer class="footer">
     <div class="footer-top">
       <div class="footer-logo">
-        <img src="images/utensils.png" alt="DeSi Paanday" class="footer-utensils-img" />
+        <img src="images/logo-mark.png" alt="" class="footer-utensils-img" />
         <div class="footer-brand-name">Desi Panday</div>
-        <p class="footer-tagline">Handcrafted Copper, Made in Lahore.</p>
+        <p class="footer-tagline">Har Ghar Mein Copper</p>
       </div>
     </div>
     <div class="footer-divider">✦ ✦ ✦</div>
     <div class="footer-bottom">
-      <span>© 2025 DeSi Paanday — All Rights Reserved</span>
+      <span>© 2026 Desi Panday</span>
       <div class="footer-links">
         <a href="#" onclick="openPolicy('privacy');return false;" data-en="Privacy" data-ur="رازداری">Privacy</a>
         <a href="#" onclick="openPolicy('terms');return false;" data-en="Terms" data-ur="شرائط">Terms</a>
@@ -596,7 +589,7 @@
       <button onclick="toggleCart()">✕</button>
     </div>
     <div class="cart-items" id="cartItems">
-      <div class="cart-empty">Your cart is empty, yet the kiln awaits.</div>
+      <div class="cart-empty">Your cart is empty, so pick something you love.</div>
     </div>
     <div class="cart-footer" id="cartFooter" style="display:none">
       <div class="cart-total">
@@ -630,7 +623,7 @@
   <div class="toast" id="toast"></div>
 
   <!-- WHATSAPP FLOATING BUTTON -->
-  <a class="whatsapp-float" href="https://wa.me/923267727448?text=Hello%20DeSi%20Paanday%2C%20I%20would%20like%20to%20enquire%20about%20your%20products." target="_blank" aria-label="Chat on WhatsApp">
+  <a class="whatsapp-float" href="https://wa.me/923267727448?text=Hello%20Desi%20Panday%2C%20I%20would%20like%20to%20enquire%20about%20your%20products." target="_blank" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
@@ -644,18 +637,12 @@
     <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
       <button class="welcome-close" onclick="closeWelcome()" aria-label="Close">&#10005;</button>
       <div class="welcome-orn">&#10022; &#10022; &#10022;</div>
-      <p class="welcome-intro">Hand-hammered pure copper water bottles &amp; glasses, made by hand in our Lahore workshop. Solid copper, built to last for years, not just for one season.</p>
-      <div class="welcome-metals">
-        <span>Copper &mdash; gift for ever</span>
-        <span>Brass &mdash; for ever</span>
-        <span>Bronze &mdash; health for ever</span>
-      </div>
+      <p class="welcome-intro">Welcome to Desi Panday</p>
       <div class="welcome-kicker">Heritage Collection</div>
-      <h2 class="welcome-title" id="welcomeTitle">Tradition, Reimagined. Royalty, Rediscovered.</h2>
-      <p class="welcome-sub">Bring Home the Royalty of Tradition.</p>
-      <div class="welcome-story">Every Piece Holds a Story</div>
-      <p class="welcome-text">Celebrate the artistry of generations past and the sophistication of today. Explore a world of antique brass, copper, and fine crockery that makes your home truly extraordinary.</p>
-      <button class="btn btn-primary" onclick="closeWelcome(true)">Explore the Collection</button>
+      <h2 class="welcome-title" id="welcomeTitle">Har Ghar Mein Copper</h2>
+      <p class="welcome-sub">Copper in every home</p>
+      <p class="welcome-text">Hand-hammered copper and brass for cooking, serving and giving.</p>
+      <button class="btn btn-primary" onclick="closeWelcome(true)">Shop the collection</button>
     </div>
   </div>
 
@@ -821,10 +808,10 @@
     if (e.key === 'Escape') closePolicy();
   });
 
-  // Welcome popup — shown on every page load
+  // Welcome popup — shown once per visit
   (function () {
     // Set ONCE_PER_SESSION to true to show the popup only once per browser tab
-    var ONCE_PER_SESSION = false;
+    var ONCE_PER_SESSION = true;
     var shown = false;
     try { shown = ONCE_PER_SESSION && sessionStorage.getItem('dp_welcome_seen') === '1'; } catch (e) {}
     if (!shown) {

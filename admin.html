@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Desi Panday — Orders</title>
 <style>
-:root{--g:#1F4D3F;--gold:#B08D4F;--bg:#F8F4EA}
-body{font-family:system-ui,sans-serif;background:var(--bg);color:#14241E;margin:0;padding:1rem}
+:root{--g:#7A1F2B;--gold:#A8581F;--bg:#FFF9F4}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:#35141A;margin:0;padding:1rem}
 h1{font-family:Georgia,serif;color:var(--g);margin:.2rem 0 1rem}
 .box{max-width:900px;margin:auto}
 input,select,button{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid #cfc7b0}
@@ -27,7 +27,7 @@ async function load(){
   if(!d.ok){$('list').innerHTML='<p>Wrong password.</p>';return}
   sessionStorage.setItem('pw',$('pw').value);
   $('login').style.display='none';
-  $('list').innerHTML='<div class="bar"><b>'+d.orders.length+' orders</b><button onclick="load()">Refresh</button><button onclick="testMail()" style="background:#B08D4F">Send test email</button></div>'+
+  $('list').innerHTML='<div class="bar"><b>'+d.orders.length+' orders</b><button onclick="load()">Refresh</button><button onclick="testMail()" style="background:#A8581F">Send test email</button></div>'+
   d.orders.map(o=>`<div class="o"><h3><span>${o.id}</span><span class="t">${rs(o.total)}</span></h3>
   <div class="m">${new Date(o.date).toLocaleString()}</div>
   <ul>${o.items.map(i=>`<li>${esc(i.name)} × ${i.qty} — ${rs(i.price*i.qty)}</li>`).join('')}<li>Delivery — ${rs(o.deliveryFee)}</li></ul>
